@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartAttend | RFID Attendance System</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
+    header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:#fff}
+    .brand{font-size:22px;font-weight:800;color:#172033}.brand span{color:#2563eb}
+    .hero{max-width:1050px;margin:65px auto;padding:0 24px;display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}
+    h1{font-size:clamp(36px,5vw,58px);line-height:1.08;margin:0 0 18px}
+    p{color:#64748b;line-height:1.7;font-size:17px}
+    .btn{display:inline-block;background:#2563eb;color:white;text-decoration:none;padding:14px 24px;border-radius:10px;font-weight:700;margin-top:14px}
+    .panel{background:#fff;padding:28px;border-radius:18px;box-shadow:0 12px 35px #17203312}
+    .panel h2{margin-top:0}.step{padding:13px 0;border-bottom:1px solid #e8edf5;color:#475569}.step:last-child{border:0}
+    .notice{max-width:1000px;margin:0 auto 35px;padding:16px 20px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;color:#9a3412;line-height:1.6}
+    footer{text-align:center;padding:25px;color:#94a3b8;font-size:13px}
+    @media(max-width:700px){.hero{grid-template-columns:1fr;margin:38px auto}header{padding:18px 6%}}
+  </style>
+</head>
+<body>
+<header><div class="brand">Smart<span>Attend</span></div><strong>RFID Attendance Portal</strong></header>
+<main class="hero">
+  <section>
+    <h1>Attendance made simple and automatic.</h1>
+    <p>SmartAttend connects an Arduino Uno and RC522 RFID reader to a web-based attendance system. Students tap their registered card and attendance is recorded automatically—no manual UID entry.</p>
+    <a class="btn" href="/login">Open Login Portal</a>
+  </section>
+  <aside class="panel">
+    <h2>How it works</h2>
+    <div class="step">01 &nbsp; Student taps their RFID card</div>
+    <div class="step">02 &nbsp; RC522 reads the card UID</div>
+    <div class="step">03 &nbsp; Arduino sends UID to the Python app</div>
+    <div class="step">04 &nbsp; Attendance is saved in the database</div>
+  </aside>
+</main>
+<div class="notice"><b>Important:</b> This project needs its Python/Flask backend and a USB-connected Arduino to perform login, RFID scanning, and attendance marking. A static Netlify deployment of this HTML file alone cannot run those backend or hardware features. Run the project using <code>run_windows.bat</code> and open <code>http://127.0.0.1:5000</code>.</div>
+<footer>SmartAttend · Arduino Uno + RC522 · Local project prototype</footer>
+</body>
+</html>

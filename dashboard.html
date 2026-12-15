@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}<div class="heading"><div><h1>{{'Student Dashboard' if role=='student' else 'Attendance Dashboard'}}</h1><p>Attendance updates automatically when a registered RFID card is scanned.</p></div>
+{% if role=='admin' %}<a class="button secondary" href="{{url_for('admin')}}">Admin Panel</a>{% endif %}</div>
+<div class="stats"><div class="card"><small>{{'Your attendance records' if role=='student' else "Today's attendance entries"}}</small><strong>{{count}}</strong></div>
+<div class="card"><small>RFID reader</small><strong id="serial">Checking…</strong></div></div>
+<section class="card"><h2>{{'My attendance history' if role=='student' else 'Recent attendance'}}</h2>
+<table><thead><tr>{% if role!='student' %}<th>Student</th>{% endif %}<th>Date</th><th>Time</th></tr></thead><tbody>
+{% for r in records %}<tr>{% if role!='student' %}<td>{{r.name}}</td>{% endif %}<td>{{r.attendance_date}}</td><td>{{r.marked_at.split(' ')[1] if ' ' in r.marked_at else r.marked_at}}</td></tr>{% else %}<tr><td colspan="3">No attendance records yet.</td></tr>{% endfor %}</tbody></table></section>
+{% if role=='teacher' %}<p class="hint">Teacher account: view recent attendance. Ask the administrator to create student accounts and link their cards.</p>{% endif %}
+<script>async function status(){try{let r=await fetch('/api/status'),d=await r.json();let e=document.getElementById('serial');e.textContent=d.serial_status.connected?'Connected':'Not connected';e.className=d.serial_status.connected?'ok':'bad';e.title=d.serial_status.message;}catch(e){}}status();setInterval(status,3000);</script>
+{% endblock %}
